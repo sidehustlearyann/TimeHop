@@ -1,0 +1,6 @@
+{
+  "name": "TIMEHOP",
+  "description": "Jump Through Time. Discover Everything. A colorful 2D time-travel adventure game for kids.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

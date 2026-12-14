@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>TIMEHOP — Jump Through Time. Discover Everything.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 1. LOADING SCREEN -->
+    <section id="screen-loading" class="screen active">
+      <div class="loading-card">
+        <div class="portal-loader" aria-hidden="true">
+          <div class="portal-ring outer"></div>
+          <div class="portal-ring mid"></div>
+          <div class="portal-core">⏱️</div>
+        </div>
+        <h1 class="game-logo">TIMEHOP</h1>
+        <p class="tagline">Jump Through Time. Discover Everything.</p>
+        <div class="loading-bar-track">
+          <div id="loading-bar-fill" class="loading-bar-fill"></div>
+        </div>
+        <p id="loading-status" class="loading-status">Charging Time Machine...</p>
+      </div>
+    </section>
+
+    <!-- 2. MAIN MENU -->
+    <section id="screen-menu" class="screen">
+      <div class="top-stats-bar">
+        <div class="stat-pill">🪙 <span id="menu-coins">0</span></div>
+        <div class="stat-pill">💎 <span id="menu-crystals">0</span></div>
+        <div class="stat-pill">⭐ <span id="menu-stars">0</span>/15</div>
+      </div>
+
+      <div class="menu-hero">
+        <canvas id="menu-preview-canvas" width="220" height="140"></canvas>
+        <h1 class="game-logo small">TIMEHOP</h1>
+        <p class="tagline">Jump Through Time. Discover Everything.</p>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-menu-play" class="btn btn-primary btn-xl" type="button">
+          ▶ Play Adventure
+        </button>
+        <div class="menu-grid-2">
+          <button id="btn-menu-worlds" class="btn btn-blue" type="button">🌍 Worlds</button>
+          <button id="btn-menu-characters" class="btn btn-purple" type="button">🦸 Heroes</button>
+          <button id="btn-menu-rewards" class="btn btn-gold" type="button">🏆 Rewards</button>
+          <button id="btn-menu-settings" class="btn btn-teal" type="button">⚙️ Settings</button>
+        </div>
+        <button id="btn-menu-about" class="btn btn-outline btn-wide" type="button">ℹ️ About TIMEHOP</button>
+        <a
+          class="btn btn-instagram btn-wide"
+          href="https://www.instagram.com/sidehustle.aryann/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📸 Follow @sidehustle.aryann ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. CHARACTER SELECTION SCREEN -->
+    <section id="screen-characters" class="screen">
+      <header class="screen-header">
+        <button id="btn-char-back" class="btn-icon" type="button" aria-label="Back">◀</button>
+        <h2>Choose Your Time Explorer</h2>
+        <div class="stat-pill">🪙 <span id="char-coins">0</span></div>
+      </header>
+      <div id="character-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- 4. WORLD SELECTION SCREEN -->
+    <section id="screen-worlds" class="screen">
+      <header class="screen-header">
+        <button id="btn-worlds-back" class="btn-icon" type="button" aria-label="Back">◀</button>
+        <h2>Time Travel Worlds</h2>
+        <div class="stat-pill">💎 <span id="worlds-crystals">0</span></div>
+      </header>
+      <div id="worlds-grid" class="worlds-list"></div>
+    </section>
+
+    <!-- 5. GAMEPLAY SCREEN -->
+    <section id="screen-game" class="screen game-screen">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top HUD -->
+      <div class="game-hud">
+        <div class="hud-left">
+          <button id="btn-game-pause" class="btn-hud-circle" type="button" aria-label="Pause">⏸</button>
+          <div class="hud-world-pill">
+            <span id="hud-world-name">Dinosaur World</span>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div id="hud-hearts" class="hud-pill hearts">❤️❤️❤️</div>
+          <div class="hud-pill">🪙 <span id="hud-coins">0</span></div>
+          <div class="hud-pill">💎 <span id="hud-crystals">0</span>/3</div>
+          <div class="hud-pill"><span id="hud-special-icon">🥚</span> <span id="hud-special">0/4</span></div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-missions-toggle" class="hud-pill missions-pill" type="button">
+            🎯 <span id="hud-missions-count">0/3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Missions Checklist -->
+      <div id="hud-missions-drawer" class="missions-drawer hidden">
+        <h4>World Missions</h4>
+        <ul id="hud-missions-list"></ul>
+      </div>
+
+      <!-- Toast / Feedback Banner -->
+      <div id="game-toast" class="game-toast hidden"></div>
+
+      <!-- Context Prompt above controls -->
+      <div id="interact-hint" class="interact-hint hidden">
+        Press <strong>E</strong> or tap <strong>★</strong> to interact!
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-dpad">
+          <button id="ctrl-left" class="touch-btn" type="button" aria-label="Move Left">◀</button>
+          <button id="ctrl-right" class="touch-btn" type="button" aria-label="Move Right">▶</button>
+        </div>
+        <div class="touch-actions">
+          <button id="ctrl-action" class="touch-btn touch-action" type="button" aria-label="Interact">★</button>
+          <button id="ctrl-jump" class="touch-btn touch-jump" type="button" aria-label="Jump">▲</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REWARDS SCREEN (Achievements & Daily Challenges) -->
+    <section id="screen-rewards" class="screen">
+      <header class="screen-header">
+        <button id="btn-rewards-back" class="btn-icon" type="button" aria-label="Back">◀</button>
+        <h2>Rewards & Challenges</h2>
+        <div class="stat-pill">🪙 <span id="rewards-coins">0</span></div>
+      </header>
+      <div class="tabs-row">
+        <button id="tab-daily" class="tab-btn active" type="button">📅 Daily Challenges</button>
+        <button id="tab-achievements" class="tab-btn" type="button">🏅 Achievements</button>
+      </div>
+      <div id="rewards-content" class="rewards-list"></div>
+    </section>
+
+    <!-- 7. SETTINGS SCREEN -->
+    <section id="screen-settings" class="screen">
+      <header class="screen-header">
+        <button id="btn-settings-back" class="btn-icon" type="button" aria-label="Back">◀</button>
+        <h2>Settings</h2>
+        <div style="width:44px"></div>
+      </header>
+      <div class="panel-card settings-panel">
+        <div class="setting-row">
+          <div>
+            <strong>Sound Effects</strong>
+            <p class="setting-desc">Play jumps, coins & portal chimes</p>
+          </div>
+          <input id="set-sfx" type="checkbox" class="toggle-switch" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Background Music</strong>
+            <p class="setting-desc">Friendly era melodies while playing</p>
+          </div>
+          <input id="set-music" type="checkbox" class="toggle-switch" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Touch Controls</strong>
+            <p class="setting-desc">On-screen buttons for phones & testing</p>
+          </div>
+          <select id="set-touch" class="select-input">
+            <option value="auto">Auto</option>
+            <option value="on">Always Show</option>
+            <option value="off">Hide</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <strong>Explorer Mode (Unlock All Worlds)</strong>
+            <p class="setting-desc">Try all 5 worlds right away</p>
+          </div>
+          <input id="set-unlock-all" type="checkbox" class="toggle-switch" />
+        </div>
+        <hr class="divider" />
+        <button id="btn-reset-save" class="btn btn-danger btn-wide" type="button">
+          🗑️ Reset All Progress
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. ABOUT SCREEN -->
+    <section id="screen-about" class="screen">
+      <header class="screen-header">
+        <button id="btn-about-back" class="btn-icon" type="button" aria-label="Back">◀</button>
+        <h2>About TIMEHOP</h2>
+        <div style="width:44px"></div>
+      </header>
+      <div class="panel-card about-panel">
+        <h3>⏱️ Jump Through Time. Discover Everything.</h3>
+        <p>
+          Join our young time explorer after discovering a magical pocket-watch time machine!
+          Hop across 5 colourful eras—from prehistoric jungles and ancient pyramids to castles,
+          robot cities, and outer space.
+        </p>
+        <h4>🎮 Controls</h4>
+        <ul class="about-list">
+          <li><strong>Mobile Touch:</strong> Use ◀ / ▶ to run, ▲ to jump, and ★ to talk, solve puzzles, or enter portals.</li>
+          <li><strong>Desktop Keyboard:</strong> Use Arrow keys or A / D to move, Spacebar (or W / ↑) to jump, and E to interact.</li>
+        </ul>
+        <h4>🌟 How to Play</h4>
+        <ul class="about-list">
+          <li>Collect coins, Time Crystals 💎, and special era treasures.</li>
+          <li>Jump on top of grumpy enemies or hop safely past obstacles.</li>
+          <li>Talk to friendly characters and solve each world's puzzle to open the path.</li>
+          <li>Reach the swirling Time-Travel Portal to unlock the next era!</li>
+        </ul>
+        <h4>📸 Creator</h4>
+        <p>
+          Made by <strong>@sidehustle.aryann</strong>
+        </p>
+        <a
+          class="btn btn-instagram btn-wide"
+          href="https://www.instagram.com/sidehustle.aryann/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          📸 Open @sidehustle.aryann on Instagram ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- MODALS -->
+    <!-- Pause Modal -->
+    <div id="modal-pause" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <h2>Game Paused</h2>
+        <div class="modal-actions">
+          <button id="btn-pause-resume" class="btn btn-primary btn-wide" type="button">▶ Resume</button>
+          <button id="btn-pause-restart" class="btn btn-gold btn-wide" type="button">🔄 Restart Level</button>
+          <button id="btn-pause-worlds" class="btn btn-blue btn-wide" type="button">🌍 World Map</button>
+          <button id="btn-pause-menu" class="btn btn-outline btn-wide" type="button">🏠 Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialogue Modal -->
+    <div id="modal-dialogue" class="modal-backdrop hidden">
+      <div class="modal-card dialogue-card">
+        <div id="dialogue-avatar" class="dialogue-avatar">🦕</div>
+        <h3 id="dialogue-speaker">Bibi the Dino</h3>
+        <p id="dialogue-text">Hello, time traveler!</p>
+        <button id="btn-dialogue-close" class="btn btn-primary btn-wide" type="button">Awesome! ✓</button>
+      </div>
+    </div>
+
+    <!-- Interactive Puzzle Modal -->
+    <div id="modal-puzzle" class="modal-backdrop hidden">
+      <div class="modal-card puzzle-card">
+        <h3 id="puzzle-title">Ancient Puzzle</h3>
+        <p id="puzzle-instruction" class="puzzle-instruction"></p>
+        <div id="puzzle-board" class="puzzle-board"></div>
+        <p id="puzzle-feedback" class="puzzle-feedback"></p>
+        <button id="btn-puzzle-close" class="btn btn-outline" type="button">Close</button>
+      </div>
+    </div>
+
+    <!-- Mission / Level Completion Modal -->
+    <div id="modal-complete" class="modal-backdrop hidden">
+      <div class="modal-card complete-card">
+        <div class="complete-badge">🎉</div>
+        <h2 id="complete-title">Time Jump Complete!</h2>
+        <p id="complete-subtitle"></p>
+        <div id="complete-stars" class="complete-stars">⭐⭐⭐</div>
+        <div class="complete-rewards-row">
+          <div class="stat-pill">🪙 +<span id="complete-coins">0</span></div>
+          <div class="stat-pill">💎 +<span id="complete-crystals">0</span></div>
+        </div>
+        <ul id="complete-missions-list" class="complete-missions"></ul>
+        <p id="complete-unlock-banner" class="unlock-banner hidden"></p>
+        <div class="modal-actions">
+          <button id="btn-complete-next" class="btn btn-primary btn-wide" type="button">🚀 Next World</button>
+          <button id="btn-complete-replay" class="btn btn-gold btn-wide" type="button">🔄 Play Again</button>
+          <button id="btn-complete-worlds" class="btn btn-blue btn-wide" type="button">🌍 World Select</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/worlds.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
